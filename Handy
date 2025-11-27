@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vapen Jugendinfo</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    background: #f9f9f9;
+    color: #333;
+  }
+  h1 {
+    text-align: center;
+    color: #2a9d8f;
+  }
+  .tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  .tab-button {
+    background-color: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 5px 3px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .tab-button.active {
+    background-color: #264653;
+  }
+  .tab-content {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-height: 150px;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 10px 0;
+  }
+  a {
+    color: #e76f51;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<h1>Vapen Jugendinfo</h1>
+
+<div class="tabs">
+  <button class="tab-button active" data-tab="sucht">🧠 Sucht</button>
+  <button class="tab-button" data-tab="gesundheit">❤️ Gesundheit</button>
+  <button class="tab-button" data-tab="umwelt">🌍 Umwelt</button>
+  <button class="tab-button" data-tab="hilfe">💬 Hilfe & Beratung</button>
+</div>
+
+<div id="sucht" class="tab-content">
+  <p>Vapen kann süchtig machen, weil viele Liquids Nikotin enthalten.</p>
+  <p>Nikotin beeinflusst das Gehirn, vor allem bei Jugendlichen, und macht abhängig.</p>
+  <p>Rund 20% der Jugendlichen haben schon mal vaped und viele starten früh.</p>
+</div>
+
+<div id="gesundheit" class="tab-content" style="display:none">
+  <p>Vapen reizt die Atemwege und kann zu Husten, Bronchitis und Langzeitschäden führen.</p>
+  <p>Viele schädliche Stoffe sind versteckt im Dampf, auch ohne Tabak.</p>
+  <p>Vaping ist keine sichere Alternative zum Rauchen.</p>
+</div>
+
+<div id="umwelt" class="tab-content" style="display:none">
+  <p>Vapes enthalten Batterien und Elektronik, die nicht einfach weggeworfen werden dürfen.</p>
+  <p>Falsche Entsorgung schadet der Umwelt – giftige Stoffe und Elektroschrott entstehen.</p>
+  <p>Gib alte Geräte bei Sammelstellen für Elektroschrott ab.</p>
+</div>
+
+<div id="hilfe" class="tab-content" style="display:none">
+  <p>Du willst aufhören? Hol dir Unterstützung bei Fachstellen, Lehrpersonen oder Eltern.</p>
+  <p>Der Verkauf von Vapes an Unter-18-Jährige ist seit 2024 verboten.</p>
+  <p>Mehr Infos & Beratung: <a href="https://www.jugendinfo-link.ch" target="_blank">Jugendinfo-Link</a></p>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-button');
+  const contents = document.querySelectorAll('.tab-content');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(btn => btn.classList.remove('active'));
+      contents.forEach(content => content.style.display = 'none');
+
+      button.classList.add('active');
+      document.getElementById(button.getAttribute('data-tab')).style.display = 'block';
+    });
+  });
+</script>
+
+</body>
+</html>
